@@ -49,7 +49,7 @@
   </tbody>
 </table>
 
-## NoSql Data Modeling
+## NoSQL Data Modeling
 - Compared by various non-functional criteria (scalability, performance, consistency), the main justification for using NoSQL over SQL.
 - SQL is much older and based on the relation to the end-user, who is interested in aggregated information reporting.
 - Software, as an end-user, is less interested in this aggregated reporting and schema-controlled consistency/integrity. Performance and scalability improves when these human end-user considerations(features) are removed.
