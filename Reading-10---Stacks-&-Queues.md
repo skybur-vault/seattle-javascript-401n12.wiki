@@ -8,7 +8,7 @@
 
 **Queue:** Uses a *first in, first out* approach unlike the stack and linked lists.
 - *Front:* a reference tothe first (head) node.
-- *Rear:* a reference to the last (tail) node.
-- *Enqueued:* an O(1) operation that adds a node to the queue. First, the rear node's `.next` property is assigned a reference to the new node. Then the `rear` is reassigned a reference to the new node.
+- `rear`: a reference to the last (tail) node.
+- `enqueued()` an O(1) operation that adds a node to the queue. First, the rear node's `.next` property is assigned a reference to the new node. Then the `rear` is reassigned a reference to the new node.
 - *Dequeued:* an O(1) operation that removes the `head` node from the queue. First a temporary reference to the `head` node is created. The `head` is then reassigned a reference to the previous head node's `.next` property.
 - *Peek:* When you view the first node in the queue.
