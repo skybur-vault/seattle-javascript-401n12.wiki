@@ -7,7 +7,7 @@
 - `peek()` is an O(1) operation that checks the value of `top` to make sure it is not `null` before trying to perform a `pop()` operation.
 
 **Queue:** Uses a *first in, first out* approach unlike the stack and linked lists.
-- *Front:* a reference to the first (head) node.
+- `Front`: a reference to the first (head) node.
 - `rear`: a reference to the last (tail) node.
 - `enqueue()` an O(1) operation that adds a node to the queue. First, the rear node's `.next` property is assigned a reference to the new node. Then the `rear` is reassigned a reference to the new node.
 - `dequeue()` an O(1) operation that removes the `head` node from the queue. First a temporary reference to the `head` node is created. The `head` is then reassigned a reference to the previous head node's `.next` property.
