@@ -15,3 +15,42 @@
 - **Signed Tokens** can verify the integrity of the *claims* contained within it.
 - **Authorization**: Common use of JWT is to verify a user's actions after they have signed in. Subsequent requests after sign-in include the JWT. JWT has low overhead and can be used across many domains.
 - **Information Transfer**: JWT is also popular with sending information to ensure that info received has come from the trusted party that has signed it.
+### Structure
+xxxxx.yyyyy.zzzzzz
+- Header (x)
+- Payload (y)
+- Signature (z)
+
+#### Header
+Includes the type and signing algorithm used. <br>
+`{`<br>
+&emsp;`"alg":"HS256",`<br>
+&emsp;`"typ":"jwt"`<br>
+`}`<br>
+This is then run through base64url encoding to become the first portion of the JWT
+
+#### Payload
+Contains claims about the user and additional information.
+`{`<br>
+&emsp;`"sub":12345,`<br>
+&emsp;`"name":"John Doe"`<br>
+&emsp;`"admin":true`<br>
+`}`<br>
+- **Claims**: Statements about the user and additional information.
+  - **Registered Claims**: Predefined, recommended claims such as issuer (iss), expiration (exp), subject (sub), and audience (aud).
+  - **Public Claims**: Defined at-will, but should be defined by the JWT registry to avoid complications.
+  - **Private Claims**: Claims agreed upon by the two communicating parties.
+
+#### Signature
+Runs the header and payload through an encoder with a *secret*.
+<br>`HMACSHA256(base64UrlEncode(header) + "." +`<br>
+&emsp;`base64UrlEncode(payload),`<br>
+&emsp;`secret);`
+
+### Workflow
+When a user logs in a WJT, token, is returned. That token is then sent back to the server within the HTTP Request Header in the Authorization property with the Bearer schema.<br>
+&emsp;`Authorization: Bearer <token>`<br>
+If the required information is within the Header, the server doesn't have to run as many operations to verify the user (query the database). JSON is less verbose than XML so a JWT will be smaller in size once encoded and ready for transmission. It also benefits from JSON's ability to be easily parsed into objects.
+1. [Application (User)]  &ensp; >-- Sign-In --> &ensp;  [Authentication Server (Auth0)]
+2. [Application (User)]  &ensp; <-- Token --< &ensp;  [Authentication Server (Auth0)]
+3. [Application (User)]  &ensp; >-- Token --> &ensp;  [API Server]
